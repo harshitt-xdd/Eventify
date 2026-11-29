@@ -1,0 +1,317 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Eventify | Discover Experiences</title>
+    <meta name="description" content="Discover concerts, festivals, workshops and unforgettable experiences with Eventify.">
+
+    <link rel="stylesheet" href="style.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <nav class="navbar">
+        <a href="#" class="logo">
+            <span class="logo-icon"><i class="fa-solid fa-ticket"></i></span>
+            eventify<span class="logo-dot">.</span>
+        </a>
+
+        <div class="nav-links" id="navLinks">
+            <a href="#home" class="active">Home</a>
+            <a href="#events">Explore Events</a>
+            <a href="#about">About</a>
+        </div>
+
+        <div class="nav-actions">
+            <button class="nav-fav" onclick="showFavorites()">
+                <i class="fa-regular fa-heart"></i>
+                <span>Saved</span>
+                <span class="fav-count" id="favCount">0</span>
+            </button>
+
+            <button class="my-bookings" onclick="showBookings()">
+                My Bookings
+            </button>
+
+            <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+        </div>
+    </nav>
+
+
+    <!-- HERO SECTION -->
+    <section class="hero" id="home">
+
+        <div class="hero-content">
+            <div class="hero-tag">
+                <span class="live-dot"></span>
+                YOUR NEXT EXPERIENCE STARTS HERE
+            </div>
+
+            <h1>
+                Life is better<br>
+                when you're <span>there.</span>
+            </h1>
+
+            <p>
+                Discover concerts, festivals, workshops and experiences
+                happening around you. Find your people. Make memories.
+            </p>
+
+            <div class="hero-buttons">
+                <a href="#events" class="primary-btn">
+                    Explore Events <i class="fa-solid fa-arrow-right"></i>
+                </a>
+
+                <a href="#about" class="secondary-btn">
+                    Learn More
+                </a>
+            </div>
+
+            <div class="hero-stats">
+                <div>
+                    <h3>500+</h3>
+                    <p>Events</p>
+                </div>
+                <div>
+                    <h3>50K+</h3>
+                    <p>Happy People</p>
+                </div>
+                <div>
+                    <h3>100+</h3>
+                    <p>Organizers</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="hero-image">
+            <img
+                src="https://images.unsplash.com/photo-1459749411175-04bf5292ceea?w=1000"
+                alt="Live music concert"
+            >
+
+            <div class="floating-card">
+                <div class="floating-icon">
+                    <i class="fa-solid fa-fire"></i>
+                </div>
+                <div>
+                    <strong>Trending Now</strong>
+                    <p>Music & Festivals</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="hero-glow"></div>
+    </section>
+
+
+    <!-- EVENT SECTION -->
+    <main id="events" class="events-section">
+
+        <div class="section-heading">
+            <div>
+                <span class="section-label">WHAT'S HAPPENING</span>
+                <h2>Explore <span>Events</span></h2>
+                <p>Find something exciting to do. Your next great memory is waiting.</p>
+            </div>
+
+            <div class="event-search">
+                <i class="fa-solid fa-magnifying-glass"></i>
+                <input
+                    type="text"
+                    id="searchInput"
+                    placeholder="Search events..."
+                >
+            </div>
+        </div>
+
+
+        <!-- CATEGORY FILTERS -->
+        <div class="categories" id="categories">
+            <button class="category-btn active" data-category="All">
+                <i class="fa-solid fa-layer-group"></i> All Events
+            </button>
+
+            <button class="category-btn" data-category="Music">
+                <i class="fa-solid fa-music"></i> Music
+            </button>
+
+            <button class="category-btn" data-category="Technology">
+                <i class="fa-solid fa-laptop-code"></i> Technology
+            </button>
+
+            <button class="category-btn" data-category="Sports">
+                <i class="fa-solid fa-trophy"></i> Sports
+            </button>
+
+            <button class="category-btn" data-category="Art">
+                <i class="fa-solid fa-palette"></i> Art
+            </button>
+
+            <button class="category-btn" data-category="Business">
+                <i class="fa-solid fa-briefcase"></i> Business
+            </button>
+        </div>
+
+
+        <!-- EVENT CARDS GENERATED BY JAVASCRIPT -->
+        <div class="events-grid" id="eventsGrid"></div>
+
+        <div class="empty-state" id="emptyState">
+            <i class="fa-solid fa-calendar-xmark"></i>
+            <h3>No events found</h3>
+            <p>Try another search or category.</p>
+            <button class="primary-btn" onclick="resetFilters()">View All Events</button>
+        </div>
+
+    </main>
+
+
+    <!-- ABOUT SECTION -->
+    <section class="about-section" id="about">
+        <div class="about-content">
+            <span class="section-label">WHY EVENTIFY?</span>
+            <h2>Make every moment <span>count.</span></h2>
+            <p>
+                We believe that the best memories are created when people
+                come together. Eventify makes discovering and booking
+                experiences simple, exciting and effortless.
+            </p>
+
+            <div class="about-features">
+                <div>
+                    <i class="fa-solid fa-compass"></i>
+                    <span>Discover amazing events</span>
+                </div>
+
+                <div>
+                    <i class="fa-solid fa-bolt"></i>
+                    <span>Quick and easy booking</span>
+                </div>
+
+                <div>
+                    <i class="fa-solid fa-heart"></i>
+                    <span>Save your favourite experiences</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="about-image">
+            <img
+                src="https://images.unsplash.com/photo-1506157786151-b8491531f063?w=900"
+                alt="People enjoying a music festival"
+            >
+        </div>
+    </section>
+
+
+    <!-- NEWSLETTER -->
+    <section class="newsletter">
+        <div>
+            <span class="section-label">STAY IN THE LOOP</span>
+            <h2>Don't miss the <span>next big thing.</span></h2>
+            <p>Get updates about exciting upcoming events.</p>
+        </div>
+
+        <form id="newsletterForm">
+            <input
+                type="email"
+                id="newsletterEmail"
+                placeholder="Enter your email address"
+                required
+            >
+            <button type="submit">
+                Subscribe <i class="fa-solid fa-arrow-right"></i>
+            </button>
+        </form>
+    </section>
+
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <a href="#" class="logo">
+            <span class="logo-icon"><i class="fa-solid fa-ticket"></i></span>
+            eventify<span class="logo-dot">.</span>
+        </a>
+
+        <p>Discover. Experience. Remember.</p>
+
+        <div class="social-links">
+            <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+            <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook"></i></a>
+            <a href="#" aria-label="Twitter"><i class="fa-brands fa-x-twitter"></i></a>
+        </div>
+
+        <p class="copyright">
+            © 2026 Eventify. All rights reserved.
+        </p>
+        
+        <p class="creator-credit">
+            Designed & developed by <span>Harshit Goyal</span>
+        </p>
+    </footer>
+
+
+    <!-- BOOKING MODAL -->
+    <div class="modal-overlay" id="bookingModal">
+        <div class="booking-modal">
+            <button class="close-modal" onclick="closeModal()" aria-label="Close">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+
+            <span class="section-label">RESERVE YOUR SPOT</span>
+            <h2 id="modalEventName">Event Name</h2>
+
+            <p id="modalEventInfo" class="modal-info"></p>
+
+            <div class="ticket-selector">
+                <div>
+                    <strong>Tickets</strong>
+                    <p>Select the number of tickets</p>
+                </div>
+
+                <div class="quantity-control">
+                    <button id="decreaseQty">−</button>
+                    <span id="ticketQuantity">1</span>
+                    <button id="increaseQty">+</button>
+                </div>
+            </div>
+
+            <div class="price-summary">
+                <span>Total Amount</span>
+                <h3 id="totalPrice">₹0</h3>
+            </div>
+
+            <button class="primary-btn confirm-btn" id="confirmBooking">
+                Confirm Booking <i class="fa-solid fa-arrow-right"></i>
+            </button>
+
+            <p class="demo-note">
+                <i class="fa-solid fa-circle-info"></i>
+                Demo booking – no actual payment required.
+            </p>
+        </div>
+    </div>
+
+
+    <!-- TOAST NOTIFICATION -->
+    <div class="toast" id="toast">
+        <i class="fa-solid fa-circle-check"></i>
+        <span id="toastMessage">Success!</span>
+    </div>
+
+
+    <script src="script.js"></script>
+
+</body>
+</html>
